@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste API Biblioteca</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input, button { margin: 5px 0; padding: 5px; }
+        pre { background: #f4f4f4; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>API Biblioteca</h1>
+
+    <h2>Listar Livros (GET)</h2>
+    <button onclick="listarLivros()">Listar Livros</button>
+    <pre id="resultadoGET"></pre>
+
+    <h2>Adicionar Livro (POST)</h2>
+    <input id="titulo" placeholder="Título">
+    <input id="ano" placeholder="Ano">
+    <input id="isbn" placeholder="ISBN">
+    <input id="editoraId" placeholder="ID Editora">
+    <input id="generoId" placeholder="ID Gênero">
+    <button onclick="adicionarLivro()">Adicionar</button>
+    <pre id="resultadoPOST"></pre>
+
+    <h2>Atualizar Livro (PUT)</h2>
+    <input id="livroIdPut" placeholder="ID do Livro">
+    <input id="novoTitulo" placeholder="Novo Título">
+    <button onclick="atualizarLivro()">Atualizar</button>
+    <pre id="resultadoPUT"></pre>
+
+    <h2>Deletar Livro (DELETE)</h2>
+    <input id="livroIdDel" placeholder="ID do Livro">
+    <button onclick="deletarLivro()">Deletar</button>
+    <pre id="resultadoDELETE"></pre>
+
+    <script>
+        const baseUrl = 'http://localhost:8080/livros';
+
+        function listarLivros() {
+            fetch(baseUrl)
+                .then(res => res.json())
+                .then(data => document.getElementById('resultadoGET').textContent = JSON.stringify(data, null, 2))
+                .catch(err => alert(err));
+        }
+
+        function adicionarLivro() {
+            const data = {
+                titulo: document.getElementById('titulo').value,
+                anoPublicacao: parseInt(document.getElementById('ano').value),
+                isbn: document.getElementById('isbn').value,
+                editoraId: parseInt(document.getElementById('editoraId').value),
+                generoId: parseInt(document.getElementById('generoId').value)
+            };
+            fetch(baseUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => document.getElementById('resultadoPOST').textContent = JSON.stringify(data, null, 2))
+            .catch(err => alert(err));
+        }
+
+        function atualizarLivro() {
+            const id = document.getElementById('livroIdPut').value;
+            const data = { titulo: document.getElementById('novoTitulo').value };
+            fetch(`${baseUrl}/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => document.getElementById('resultadoPUT').textContent = JSON.stringify(data, null, 2))
+            .catch(err => alert(err));
+        }
+
+        function deletarLivro() {
+            const id = document.getElementById('livroIdDel').value;
+            fetch(`${baseUrl}/${id}`, { method: 'DELETE' })
+                .then(res => document.getElementById('resultadoDELETE').textContent = 'Livro deletado com sucesso!')
+                .catch(err => alert(err));
+        }
+    </script>
+</body>
+</html>

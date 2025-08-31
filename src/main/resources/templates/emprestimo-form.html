@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Novo Empréstimo</title>
+</head>
+<body>
+    <h1>Novo Empréstimo</h1>
+    <form th:action="@{/emprestimos/salvar}" th:object="${emprestimo}" method="post">
+        <label>Livro ID: <input type="number" th:field="*{livroId}"/></label><br/>
+        <label>Usuário ID: <input type="number" th:field="*{usuarioId}"/></label><br/>
+        <button type="submit">Salvar</button>
+    </form>
+</body>
+</html>

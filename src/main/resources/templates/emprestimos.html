@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Empréstimos</title>
+</head>
+<body>
+    <h1>Lista de Empréstimos</h1>
+    <a href="/emprestimos/novo">Novo Empréstimo</a>
+    <ul>
+        <li th:each="emprestimo : ${emprestimos}">
+            <span th:text="${emprestimo.livroId}"></span> - 
+            <span th:text="${emprestimo.usuarioId}"></span>
+            <a th:href="@{/emprestimos/excluir/{id}(id=${emprestimo.emprestimoId})}">Excluir</a>
+        </li>
+    </ul>
+</body>
+</html>

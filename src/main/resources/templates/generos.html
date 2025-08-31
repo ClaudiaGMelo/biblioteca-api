@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gêneros</title>
+</head>
+<body>
+    <h1>Lista de Gêneros</h1>
+    <a href="/generos/novo">Adicionar Gênero</a>
+    <ul>
+        <li th:each="genero : ${generos}">
+            <span th:text="${genero.nome}"></span>
+            <a th:href="@{/generos/excluir/{id}(id=${genero.generoId})}">Excluir</a>
+        </li>
+    </ul>
+</body>
+</html>

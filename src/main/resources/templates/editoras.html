@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editoras</title>
+</head>
+<body>
+    <h1>Lista de Editoras</h1>
+    <a href="/editoras/novo">Adicionar Editora</a>
+    <ul>
+        <li th:each="editora : ${editoras}">
+            <span th:text="${editora.nome}"></span>
+            <a th:href="@{/editoras/excluir/{id}(id=${editora.editoraId})}">Excluir</a>
+        </li>
+    </ul>
+</body>
+</html>

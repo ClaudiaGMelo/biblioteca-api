@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Usuários</title>
+</head>
+<body>
+    <h1>Lista de Usuários</h1>
+    <a href="/usuarios/novo">Adicionar Usuário</a>
+    <ul>
+        <li th:each="usuario : ${usuarios}">
+            <span th:text="${usuario.nome}"></span>
+            <a th:href="@{/usuarios/excluir/{id}(id=${usuario.usuarioId})}">Excluir</a>
+        </li>
+    </ul>
+</body>
+</html>

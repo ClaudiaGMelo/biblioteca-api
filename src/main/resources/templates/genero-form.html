@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Novo Gênero</title>
+</head>
+<body>
+    <h1>Novo Gênero</h1>
+    <form th:action="@{/generos/salvar}" th:object="${genero}" method="post">
+        <label>Nome: <input type="text" th:field="*{nome}"/></label><br/>
+        <button type="submit">Salvar</button>
+    </form>
+</body>
+</html>
